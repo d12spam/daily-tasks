@@ -76,7 +76,9 @@ h1{font-size:30px;font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.
 /* Section bars & badges */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 8px;color:var(--mute);font-size:14px;font-weight:500}
 .bar.tight{margin-top:16px}
+.bar-acts{display:flex;align-items:center;gap:14px}
 .link{color:var(--acc);font-weight:600;font-size:14.5px;padding:4px 0}
+.link.mute{color:var(--mute);font-weight:500}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid transparent}
 .pill.menu-a{background:var(--amber-soft);color:var(--amber)}
@@ -100,8 +102,20 @@ h1{font-size:30px;font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.
 .row.done .load-txt{color:var(--mute);text-decoration:line-through}
 .prev-txt{font-size:12px;color:var(--amber);display:block;margin-top:2px;font-weight:500}
 .del{color:var(--danger);width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;flex:none}
+.edit-ic{color:var(--acc);width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;flex:none}
+.row-acts{display:flex;align-items:center;gap:2px;flex:none}
 .empty{padding:30px 8px;text-align:center;color:var(--mute);font-size:15px;line-height:1.45}
 .empty b{display:block;color:var(--ink);font-size:17px;font-weight:600;margin-bottom:4px}
+
+/* Inline add row inside edit mode */
+.add-row{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  width:100%;padding:12px 14px;margin-top:10px;
+  background:var(--card);border:1px dashed var(--line);border-radius:14px;
+  font-size:14.5px;font-weight:600;color:var(--acc);transition:background .12s
+}
+.add-row:active{background:var(--acc-soft)}
+.add-row[hidden]{display:none}
 
 /* Exercise log chip */
 .log-btn{flex:none;padding:5px 10px;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--mute);background:var(--bg);border:1px solid var(--line);margin-top:1px;white-space:nowrap}
@@ -125,8 +139,14 @@ h1{font-size:30px;font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.
 .seg.in-sheet{background:var(--bg);border:0;margin-top:0}
 .seg.in-sheet button.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
 
-/* Macro summary strip */
-.macro-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-align:center}
+/* Macro summary strip (tap to edit daily targets) */
+.macro-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  width:100%;margin-top:14px;padding:12px 14px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  text-align:center;transition:border-color .12s
+}
+.macro-strip:active{border-color:var(--acc)}
 .m-val{font-size:16px;font-weight:700;color:var(--ink)}
 .m-lbl{font-size:11.5px;color:var(--mute);margin-top:2px;font-weight:500}
 .macro-note{font-size:13px;color:var(--mute);margin:10px 2px 0;line-height:1.4}
@@ -150,12 +170,16 @@ h1{font-size:30px;font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.
 /* Bottom Sheet Modal */
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;align-items:flex-end;justify-content:center;z-index:10}
 .ov.open{display:flex}
-.sheet{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 20px);box-shadow:0 -8px 28px rgba(0,0,0,.18)}
+.sheet{background:var(--card);width:100%;max-width:520px;max-height:90dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 20px);box-shadow:0 -8px 28px rgba(0,0,0,.18)}
 .sheet h2{margin:0 0 12px;font-size:20px;font-weight:700}
 .sheet-sub{font-size:13.5px;color:var(--mute);margin:-6px 0 14px}
-.in{width:100%;font-size:16.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}
+.in{width:100%;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}
 .in:focus{border-color:var(--acc)}
-.lbl{font-size:13px;color:var(--mute);margin:16px 0 6px;font-weight:500}
+.lbl{font-size:12.5px;color:var(--mute);margin:14px 0 5px;font-weight:600;display:block}
+.lbl.first{margin-top:2px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid-4 .in{padding:10px 8px;text-align:center;font-size:15px}
 .chips{display:flex;justify-content:space-between;margin-top:14px;transition:opacity .15s}
 .chips.off{opacity:.35;pointer-events:none}
 .chip{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:14px;color:var(--mute);font-weight:500}
@@ -164,6 +188,7 @@ h1{font-size:30px;font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.
 .acts{display:flex;gap:10px;margin-top:8px}
 .btn{flex:1;padding:13px 0;border-radius:13px;font-weight:600;font-size:15.5px;background:var(--bg);color:var(--ink)}
 .btn.pri{background:var(--acc);color:var(--onacc)}
+.btn.del-btn{background:var(--danger-soft);color:var(--danger)}
 .g-tag{font-size:12.5px;font-weight:600;color:var(--teal);white-space:nowrap;flex:none;margin-top:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -171,7 +196,7 @@ h1{font-size:30px;font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.
 <body>
 <div class="app">
 
-  <!-- TAB 1: DAILY TASKS (100% preserved) -->
+  <!-- TAB 1: DAILY TASKS -->
   <section class="view active" id="v-tasks" aria-label="Daily Tasks">
     <div class="top">
       <div><h1 id="h1"></h1><div class="sub" id="sub"></div></div>
@@ -210,8 +235,19 @@ h1{font-size:30px;font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.
         <button class="t-chip" data-sec="0" id="t-stop" hidden>Stop</button>
       </div>
     </div>
-    <div class="bar tight"><span id="g-cnt"></span><button class="link" id="g-reset">Reset day</button></div>
+    <div class="bar tight">
+      <span id="g-cnt"></span>
+      <div class="bar-acts">
+        <button class="link mute" id="g-restore" hidden>Defaults</button>
+        <button class="link mute" id="g-reset">Reset day</button>
+        <button class="link" id="g-edit">Edit</button>
+      </div>
+    </div>
     <div class="list" id="g-list"></div>
+    <button class="add-row" id="g-add-ex" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Add exercise</span>
+    </button>
     <div class="bar tight" id="g-cardio-bar"><span>Post-workout cardio</span></div>
     <div class="list" id="g-cardio"></div>
   </section>
@@ -220,9 +256,6 @@ h1{font-size:30px;font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.
   <section class="view" id="v-meals" aria-label="Meals and Groceries">
     <div class="top">
       <div><h1 id="m-h1">Nutrition</h1><div class="sub" id="m-sub">2,450 kcal fixed daily target</div></div>
-      <div class="nav">
-        <button class="today" id="m-today" hidden>Today</button>
-      </div>
     </div>
     <div class="seg" role="tablist">
       <button id="ms-daily" class="on">Meals &amp; Stack</button>
@@ -234,14 +267,25 @@ h1{font-size:30px;font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.
         <button id="tm-am" class="on">6:00 AM Gym Day</button>
         <button id="tm-pm">6:00 PM+ Gym Day</button>
       </div>
-      <div class="macro-strip" id="m-macros">
-        <div><div class="m-val" id="mc-kcal">0</div><div class="m-lbl">/ 2,450 kcal</div></div>
-        <div><div class="m-val" id="mc-p">0g</div><div class="m-lbl">/ 193g P</div></div>
-        <div><div class="m-val" id="mc-c">0g</div><div class="m-lbl">/ 263g C</div></div>
-        <div><div class="m-val" id="mc-f">0g</div><div class="m-lbl">/ 70g F</div></div>
+      <button class="macro-strip" id="m-macros" aria-label="Daily macro totals, tap to edit targets">
+        <div><div class="m-val" id="mc-kcal">0</div><div class="m-lbl" id="mt-kcal">/ 2,450 kcal</div></div>
+        <div><div class="m-val" id="mc-p">0g</div><div class="m-lbl" id="mt-p">/ 193g P</div></div>
+        <div><div class="m-val" id="mc-c">0g</div><div class="m-lbl" id="mt-c">/ 263g C</div></div>
+        <div><div class="m-val" id="mc-f">0g</div><div class="m-lbl" id="mt-f">/ 70g F</div></div>
+      </button>
+      <div class="bar tight">
+        <span id="m-cnt">Daily meals</span>
+        <div class="bar-acts">
+          <button class="link mute" id="m-restore" hidden>Defaults</button>
+          <button class="link mute" id="m-reset">Reset today</button>
+          <button class="link" id="m-edit">Edit</button>
+        </div>
       </div>
-      <div class="bar tight"><span id="m-cnt">Daily meals</span><button class="link" id="m-reset">Reset today</button></div>
       <div class="list" id="m-list"></div>
+      <button class="add-row" id="m-add-meal" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Add meal</span>
+      </button>
       <div class="bar tight"><span id="s-cnt">Daily stack</span></div>
       <div class="list" id="s-list"></div>
       <p class="macro-note" id="m-tip"></p>
@@ -287,7 +331,7 @@ h1{font-size:30px;font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.
   </div>
 </div>
 
-<!-- EXERCISE LOG SHEET -->
+<!-- EXERCISE WEIGHT LOG SHEET -->
 <div class="ov" id="ov-log">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lsh">
     <h2 id="lsh">Log weight</h2>
@@ -300,12 +344,98 @@ h1{font-size:30px;font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.
   </div>
 </div>
 
+<!-- EDIT / ADD EXERCISE SHEET -->
+<div class="ov" id="ov-ex">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="exsh">
+    <h2 id="exsh">Edit exercise</h2>
+    <label class="lbl first" for="ex-name">Exercise name</label>
+    <input class="in" id="ex-name" maxlength="70" placeholder="e.g. Incline DB Press" autocomplete="off">
+    <label class="lbl" for="ex-sets">Sets, reps &amp; load</label>
+    <input class="in" id="ex-sets" maxlength="70" placeholder="e.g. 3×8–10 or 4×5 @ 170 kg" autocomplete="off">
+    <div id="ex-scope-wrap">
+      <span class="lbl">Apply change to</span>
+      <div class="seg in-sheet"><button id="exs-one" class="on">This day only</button><button id="exs-menu">All Menu weeks</button></div>
+    </div>
+    <div class="err" id="ex-err" role="alert"></div>
+    <div class="acts">
+      <button class="btn" id="ex-cancel">Cancel</button>
+      <button class="btn pri" id="ex-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT CARDIO SHEET -->
+<div class="ov" id="ov-cardio">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="csh">
+    <h2 id="csh">Edit cardio</h2>
+    <label class="lbl first" for="c-in">Cardio prescription</label>
+    <input class="in" id="c-in" maxlength="90" placeholder="e.g. 30 min @ 15% incline, 4.5 km/h" autocomplete="off">
+    <div class="acts" style="margin-top:16px">
+      <button class="btn" id="c-cancel">Cancel</button>
+      <button class="btn pri" id="c-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT / ADD MEAL SHEET -->
+<div class="ov" id="ov-meal">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="msh">
+    <h2 id="msh">Edit meal</h2>
+    <label class="lbl first" for="me-title">Meal name</label>
+    <input class="in" id="me-title" maxlength="60" placeholder="e.g. Meal 2 · Chicken & Mash" autocomplete="off">
+    <label class="lbl" for="me-desc">Foods &amp; weights</label>
+    <input class="in" id="me-desc" maxlength="160" placeholder="e.g. 400 g chicken + 300 g mash + 100 g corn" autocomplete="off">
+    <div class="grid-2">
+      <div>
+        <label class="lbl" for="me-am">6 AM day time</label>
+        <input class="in" id="me-am" maxlength="20" placeholder="1:30 PM" autocomplete="off">
+      </div>
+      <div>
+        <label class="lbl" for="me-pm">6 PM day time</label>
+        <input class="in" id="me-pm" maxlength="20" placeholder="1:30 PM" autocomplete="off">
+      </div>
+    </div>
+    <span class="lbl">Macros (kcal / P / C / F)</span>
+    <div class="grid-4">
+      <div><input class="in" id="me-kcal" inputmode="decimal" placeholder="kcal" aria-label="Calories"></div>
+      <div><input class="in" id="me-p" inputmode="decimal" placeholder="P (g)" aria-label="Protein grams"></div>
+      <div><input class="in" id="me-c" inputmode="decimal" placeholder="C (g)" aria-label="Carbs grams"></div>
+      <div><input class="in" id="me-f" inputmode="decimal" placeholder="F (g)" aria-label="Fat grams"></div>
+    </div>
+    <div class="err" id="me-err" role="alert"></div>
+    <div class="acts">
+      <button class="btn" id="me-cancel">Cancel</button>
+      <button class="btn pri" id="me-save">Save meal</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT DAILY MACRO TARGETS SHEET -->
+<div class="ov" id="ov-tgt">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="tsh">
+    <h2 id="tsh">Daily targets</h2>
+    <div class="sheet-sub">Leave blank or tap Match meals to auto-sum your meals.</div>
+    <div class="grid-4">
+      <div><label class="lbl first" for="tg-kcal">Kcal</label><input class="in" id="tg-kcal" inputmode="decimal" placeholder="2450"></div>
+      <div><label class="lbl first" for="tg-p">Prot (g)</label><input class="in" id="tg-p" inputmode="decimal" placeholder="193"></div>
+      <div><label class="lbl first" for="tg-c">Carb (g)</label><input class="in" id="tg-c" inputmode="decimal" placeholder="263"></div>
+      <div><label class="lbl first" for="tg-f">Fat (g)</label><input class="in" id="tg-f" inputmode="decimal" placeholder="70"></div>
+    </div>
+    <div class="acts" style="margin-top:16px">
+      <button class="btn" id="tg-auto">Match meals</button>
+      <button class="btn" id="tg-cancel">Cancel</button>
+      <button class="btn pri" id="tg-save">Save</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
 var KEY='dailytasks.v1', GKEY='dailytasks.gym.v1', MKEY='dailytasks.meals.v1';
 var DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], DL=['M','T','W','T','F','S','S'];
 var CHECK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-var TRASH='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>';
+var TRASH='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>';
+var PENCIL='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
 
 function $(id){return document.getElementById(id)}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
@@ -313,6 +443,8 @@ function today(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d
 function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function dow(d){return(d.getDay()+6)%7}
 function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function numVal(v){var n=parseFloat(String(v||'').replace(',','.'));return isFinite(n)&&n>=0?Math.round(n):0}
 
 /* ---------- TAB NAVIGATION ---------- */
 var activeTab='tasks';
@@ -330,7 +462,7 @@ $('tb-tasks').onclick=function(){setTab('tasks')};
 $('tb-gym').onclick=function(){setTab('gym')};
 $('tb-meals').onclick=function(){setTab('meals')};
 
-/* ---------- 1. DAILY TASKS (Original logic preserved) ---------- */
+/* ---------- 1. DAILY TASKS ---------- */
 function loadTasks(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.tasks))return{tasks:s.tasks,done:s.done||{}}}catch(e){}return{tasks:[],done:{}}}
 function saveTasks(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 var state=loadTasks(), sel=today(), editMode=false, editing=null, mode=1, picked={};
@@ -407,7 +539,7 @@ $('next').onclick=function(){sel=addDays(sel,7);renderTasks()};
 $('today').onclick=function(){sel=today();renderTasks()};
 $('edit').onclick=function(){editMode=!editMode;renderTasks()};
 
-/* ---------- 2. 8-WEEK GYM PROGRAM ---------- */
+/* ---------- 2. 8-WEEK GYM PROGRAM (Editable!) ---------- */
 var CARDIO_LOWER='25–30 min @ 8–10% incline, 4.5–5.0 km/h (hands-free)';
 var CARDIO_UPPER='30 min @ 15% incline, 4.5 km/h (hands-free)';
 
@@ -439,7 +571,6 @@ function buildGymPlan(){
     var block=b2?(test?'Week 8 · Taper & Test':'Month 2 · Intensification'):(pivot?'Month 1 · Pivot Week':'Month 1 · Accumulation');
     var days=[];
 
-    // 0: MON — Heavy Squat
     var monEx=[{id:'sq',name:'Back Squat (Raw)',sets:sq[w-1],main:true}];
     if(test){
       monEx.push({id:'slc',name:'Seated Leg Curl (light)',sets:'2×12'});
@@ -460,7 +591,6 @@ function buildGymPlan(){
     }
     days.push({short:'Sq',title:test?'Squat Taper':(pivot?'Speed Squat':'Heavy Squat'),cardio:test?'20 min easy incline walk (hands-free)':CARDIO_LOWER,ex:monEx});
 
-    // 1: TUE — Upper 1
     var tueEx=[];
     if(test){
       tueEx=[
@@ -487,10 +617,8 @@ function buildGymPlan(){
     }
     days.push({short:'Up1',title:test?'Upper Taper':'Upper 1 · Incline & Lats',cardio:test?'20 min easy walk':CARDIO_UPPER,ex:tueEx});
 
-    // 2: WED — Rest
-    days.push({short:'Rest',title:'Rest & Recover',rest:true,note:test?'Rest, hydrate well, and sleep 8+ hours before Thursday Squat Test.':'72h spinal recovery between Squat and Deadlift. Optional 30 min easy walk + hip mobility.',ex:[]});
+    days.push({short:'Rest',title:'Rest & Recover',rest:true,note:test?'Rest, hydrate well, and sleep 8+ hours before Thursday Squat Test.':'72h spinal recovery between Squat and Deadlift. Optional 30 min easy walk + hip mobility.',cardio:'',ex:[]});
 
-    // 3: THU — Deadlift (or Squat Test in Wk 8)
     var thuEx=[];
     if(test){
       thuEx=[
@@ -517,9 +645,8 @@ function buildGymPlan(){
       days.push({short:'DL',title:pivot?'Speed Deadlift':'Heavy Deadlift',cardio:CARDIO_LOWER,ex:thuEx});
     }
 
-    // 4: FRI — Upper 2 (Rest in Wk 8)
     if(test){
-      days.push({short:'Rest',title:'Full Rest',rest:true,note:'Recover CNS and lower back between Squat Test and Saturday Deadlift Test.',ex:[]});
+      days.push({short:'Rest',title:'Full Rest',rest:true,note:'Recover CNS and lower back between Squat Test and Saturday Deadlift Test.',cardio:'',ex:[]});
     } else {
       var friEx=[];
       if(isA){
@@ -544,7 +671,6 @@ function buildGymPlan(){
       days.push({short:'Up2',title:'Upper 2 · Back & Press',cardio:CARDIO_UPPER,ex:friEx});
     }
 
-    // 5: SAT — Optional 5th Day (or Deadlift Test in Wk 8)
     if(test){
       days.push({
         short:'Test',title:'Deadlift Max Test',test:true,cardio:'Cycle complete! Optional max strict BW pull-up test.',
@@ -589,8 +715,7 @@ function buildGymPlan(){
       });
     }
 
-    // 6: SUN — Rest
-    days.push({short:'Rest',title:'Full Rest',rest:true,note:test?'8-week cycle done! Take 4–5 days light, bump working loads +5–10 kg, and restart Week 1.':'Hit 2,450 kcal & 8+ hours of sleep. Check 7-day average morning weight.',ex:[]});
+    days.push({short:'Rest',title:'Full Rest',rest:true,note:test?'8-week cycle done! Take 4–5 days light, bump working loads +5–10 kg, and restart Week 1.':'Hit 2,450 kcal & 8+ hours of sleep. Check 7-day average morning weight.',cardio:'',ex:[]});
 
     weeks.push({w:w,menu:menu,isA:isA,block:block,days:days});
   }
@@ -598,10 +723,36 @@ function buildGymPlan(){
 }
 
 var GYM_PLAN=buildGymPlan();
-function loadGym(){try{var s=JSON.parse(localStorage.getItem(GKEY));if(s&&s.week)return{week:s.week,day:s.day!=null?s.day:dow(today()),done:s.done||{},logs:s.logs||{}}}catch(e){}return{week:1,day:dow(today()),done:{},logs:{}}}
+function loadGym(){
+  try{
+    var s=JSON.parse(localStorage.getItem(GKEY));
+    if(s&&s.week) return{week:s.week,day:s.day!=null?s.day:dow(today()),done:s.done||{},logs:s.logs||{},customDays:s.customDays||{}};
+  }catch(e){}
+  return{week:1,day:dow(today()),done:{},logs:{},customDays:{}};
+}
 function saveGym(){try{localStorage.setItem(GKEY,JSON.stringify(gState))}catch(e){}}
-var gState=loadGym();
+var gState=loadGym(), gEditMode=false;
 
+function getDayData(w,d){
+  var base=GYM_PLAN[w-1].days[d], dk='w'+w+'d'+d;
+  var ov=gState.customDays[dk];
+  if(!ov) return base;
+  return {
+    short:base.short, title:base.title, opt:base.opt, test:base.test,
+    rest:ov.ex.length===0 && !!base.rest,
+    note:base.note,
+    cardio:ov.cardio!=null?ov.cardio:base.cardio,
+    ex:ov.ex
+  };
+}
+function ensureCustomDay(w,d){
+  var dk='w'+w+'d'+d;
+  if(!gState.customDays[dk]){
+    var base=GYM_PLAN[w-1].days[d];
+    gState.customDays[dk]={ex:clone(base.ex),cardio:base.cardio||''};
+  }
+  return gState.customDays[dk];
+}
 function findPrevLog(w,exId){
   for(var pw=w-1;pw>=1;pw--){
     var val=gState.logs['w'+pw+'_'+exId];
@@ -611,7 +762,7 @@ function findPrevLog(w,exId){
 }
 
 function renderGym(){
-  var wkObj=GYM_PLAN[gState.week-1], dObj=wkObj.days[gState.day];
+  var wkObj=GYM_PLAN[gState.week-1], dObj=getDayData(gState.week,gState.day);
   var dayKey='w'+gState.week+'d'+gState.day;
   var dayNum=(gState.week-1)*7+gState.day+1;
   $('g-h1').textContent=dObj.title;
@@ -623,7 +774,6 @@ function renderGym(){
   if(dObj.test) pills.appendChild(el('span','pill danger','Max test day'));
   if(!dObj.rest && !dObj.test) pills.appendChild(el('span','pill teal','No straps on top DL'));
 
-  // Week 1-8 strip
   var wks=$('g-wks'); wks.innerHTML='';
   for(var i=1;i<=8;i++){(function(n){
     var b=el('button','wk-btn'+(n===gState.week?' on':''),'W'+n);
@@ -631,10 +781,9 @@ function renderGym(){
     wks.appendChild(b);
   })(i)}
 
-  // Mon-Sun strip
   var ds=$('g-days'); ds.innerHTML='';
-  wkObj.days.forEach(function(dd,idx){
-    var dk='w'+gState.week+'d'+idx;
+  wkObj.days.forEach(function(_,idx){
+    var dd=getDayData(gState.week,idx), dk='w'+gState.week+'d'+idx;
     var doneArr=gState.done[dk]||[];
     var allDone=dd.ex.length>0 && dd.ex.every(function(x){return doneArr.indexOf(x.id)>=0});
     var b=el('button','day'+(idx===gState.day?' sel':'')+(idx===dow(today())?' now':''));
@@ -647,74 +796,169 @@ function renderGym(){
 
   var gl=$('g-list'); gl.innerHTML='';
   var doneArr=gState.done[dayKey]||[];
-  $('g-timer').hidden=!!dObj.rest;
-  $('g-reset').hidden=!!dObj.rest;
+  var hasCustom=!!gState.customDays[dayKey];
+  $('g-timer').hidden=!!dObj.rest && !gEditMode;
+  $('g-reset').hidden=!!dObj.rest || gEditMode;
+  $('g-restore').hidden=!(gEditMode && hasCustom);
+  $('g-edit').textContent=gEditMode?'Done':'Edit';
+  $('g-add-ex').hidden=!gEditMode;
 
-  if(dObj.rest){
+  if(dObj.ex.length===0){
     $('g-cnt').textContent='Recovery day';
-    var e=el('div','empty'); e.appendChild(el('b',null,dObj.title)); e.appendChild(document.createTextNode(dObj.note));
+    var e=el('div','empty'); e.appendChild(el('b',null,dObj.title)); e.appendChild(document.createTextNode(dObj.note||'Tap Edit to add exercises to this day.'));
     gl.appendChild(e);
-    $('g-cardio-bar').hidden=true; $('g-cardio').hidden=true;
+    $('g-cardio-bar').hidden=!gEditMode; $('g-cardio').hidden=!gEditMode;
+    if(gEditMode) renderCardio(dObj,dayKey,doneArr);
     return;
   }
 
   var doneCount=dObj.ex.filter(function(x){return doneArr.indexOf(x.id)>=0}).length;
-  $('g-cnt').textContent=doneCount+' of '+dObj.ex.length+' exercises done';
+  $('g-cnt').textContent=gEditMode?'Tap any exercise to edit':(doneCount+' of '+dObj.ex.length+' exercises done');
 
-  dObj.ex.forEach(function(ex){
+  dObj.ex.forEach(function(ex,idx){
     var checked=doneArr.indexOf(ex.id)>=0;
-    var r=el('div','row'+(checked?' done':''));
+    var r=el('div','row'+(!gEditMode && checked?' done':''));
     var rb=el('button','row-btn');
-    var bx=el('span','bx'); bx.innerHTML=CHECK;
+    if(!gEditMode){var bx=el('span','bx'); bx.innerHTML=CHECK; rb.appendChild(bx);}
     var tx=el('span','tx');
     tx.appendChild(el('span','tx-title',ex.name));
     tx.appendChild(el('span',ex.main?'load-txt':'rep',ex.sets));
     var curLog=gState.logs['w'+gState.week+'_'+ex.id];
     var prev=findPrevLog(gState.week,ex.id);
-    if(prev) tx.appendChild(el('span','prev-txt','Prev (W'+prev.w+'): '+prev.val));
-    rb.appendChild(bx); rb.appendChild(tx);
-    rb.onclick=function(){
-      var a=gState.done[dayKey]||[], ix=a.indexOf(ex.id);
-      if(ix>=0) a.splice(ix,1); else a.push(ex.id);
-      gState.done[dayKey]=a; saveGym(); renderGym();
-    };
-    r.appendChild(rb);
+    if(prev && !gEditMode) tx.appendChild(el('span','prev-txt','Prev (W'+prev.w+'): '+prev.val));
+    rb.appendChild(tx);
 
-    if(!ex.id.match(/^(sqw|dlw)/)){
-      var lb=el('button','log-btn'+(curLog?' has':''),curLog?curLog:'Log');
-      lb.onclick=function(){openLogSheet(ex)};
-      r.appendChild(lb);
+    if(gEditMode){
+      rb.onclick=function(){openExSheet(ex,idx)};
+      r.appendChild(rb);
+      var acts=el('div','row-acts');
+      var eb=el('button','edit-ic'); eb.innerHTML=PENCIL; eb.setAttribute('aria-label','Edit exercise');
+      eb.onclick=function(){openExSheet(ex,idx)};
+      var db=el('button','del'); db.innerHTML=TRASH; db.setAttribute('aria-label','Delete exercise');
+      db.onclick=function(){
+        if(confirm('Remove "'+ex.name+'" from this workout?')){
+          var cd=ensureCustomDay(gState.week,gState.day);
+          cd.ex.splice(idx,1); saveGym(); renderGym();
+        }
+      };
+      acts.appendChild(eb); acts.appendChild(db); r.appendChild(acts);
+    } else {
+      rb.onclick=function(){
+        var a=gState.done[dayKey]||[], ix=a.indexOf(ex.id);
+        if(ix>=0) a.splice(ix,1); else a.push(ex.id);
+        gState.done[dayKey]=a; saveGym(); renderGym();
+      };
+      r.appendChild(rb);
+      if(!ex.id.match(/^(sqw|dlw)/)){
+        var lb=el('button','log-btn'+(curLog?' has':''),curLog?curLog:'Log');
+        lb.onclick=function(){openLogSheet(ex)};
+        r.appendChild(lb);
+      }
     }
     gl.appendChild(r);
   });
 
-  // Post-workout cardio row
   $('g-cardio-bar').hidden=false; $('g-cardio').hidden=false;
+  renderCardio(dObj,dayKey,doneArr);
+}
+
+function renderCardio(dObj,dayKey,doneArr){
   var gc=$('g-cardio'); gc.innerHTML='';
   var cDone=doneArr.indexOf('cardio')>=0;
-  var cr=el('div','row'+(cDone?' done':''));
+  var cr=el('div','row'+(!gEditMode && cDone?' done':''));
   var crb=el('button','row-btn');
-  var cbx=el('span','bx'); cbx.innerHTML=CHECK;
+  if(!gEditMode){var cbx=el('span','bx'); cbx.innerHTML=CHECK; crb.appendChild(cbx);}
   var ctx=el('span','tx');
   ctx.appendChild(el('span','tx-title','Incline Walk'));
-  ctx.appendChild(el('span','rep',dObj.cardio));
-  crb.appendChild(cbx); crb.appendChild(ctx);
-  crb.onclick=function(){
-    var a=gState.done[dayKey]||[], ix=a.indexOf('cardio');
-    if(ix>=0) a.splice(ix,1); else a.push('cardio');
-    gState.done[dayKey]=a; saveGym(); renderGym();
-  };
-  cr.appendChild(crb); gc.appendChild(cr);
+  ctx.appendChild(el('span','rep',dObj.cardio||'Tap to set cardio'));
+  crb.appendChild(ctx);
+  if(gEditMode){
+    crb.onclick=openCardioSheet;
+    cr.appendChild(crb);
+    var eb=el('button','edit-ic'); eb.innerHTML=PENCIL; eb.setAttribute('aria-label','Edit cardio');
+    eb.onclick=openCardioSheet; cr.appendChild(eb);
+  } else {
+    crb.onclick=function(){
+      var a=gState.done[dayKey]||[], ix=a.indexOf('cardio');
+      if(ix>=0) a.splice(ix,1); else a.push('cardio');
+      gState.done[dayKey]=a; saveGym(); renderGym();
+    };
+    cr.appendChild(crb);
+  }
+  gc.appendChild(cr);
 }
 
 $('g-prev').onclick=function(){if(gState.week>1){gState.week--;saveGym();renderGym()}};
 $('g-next').onclick=function(){if(gState.week<8){gState.week++;saveGym();renderGym()}};
-$('g-reset').onclick=function(){
-  var dk='w'+gState.week+'d'+gState.day;
-  delete gState.done[dk]; saveGym(); renderGym();
+$('g-edit').onclick=function(){gEditMode=!gEditMode;renderGym()};
+$('g-reset').onclick=function(){delete gState.done['w'+gState.week+'d'+gState.day];saveGym();renderGym()};
+$('g-restore').onclick=function(){
+  if(confirm('Restore default exercises for Week '+gState.week+' '+DN[gState.day]+'?')){
+    delete gState.customDays['w'+gState.week+'d'+gState.day]; saveGym(); renderGym();
+  }
 };
+$('g-add-ex').onclick=function(){openExSheet(null,-1)};
 
-/* Exercise log sheet */
+/* Exercise edit / add sheet */
+var editExIdx=-1, editExOrigId=null, exScope=1;
+function setExScope(s){exScope=s;$('exs-one').className=s===1?'on':'';$('exs-menu').className=s===2?'on':''}
+$('exs-one').onclick=function(){setExScope(1)};
+$('exs-menu').onclick=function(){setExScope(2)};
+
+function openExSheet(ex,idx){
+  editExIdx=idx; editExOrigId=ex?ex.id:null;
+  var wkObj=GYM_PLAN[gState.week-1];
+  $('exsh').textContent=ex?'Edit exercise':'Add exercise';
+  $('ex-name').value=ex?ex.name:'';
+  $('ex-sets').value=ex?ex.sets:'';
+  $('ex-err').textContent='';
+  $('exs-menu').textContent='All '+wkObj.menu+' weeks';
+  $('ex-scope-wrap').hidden=(gState.week===8);
+  setExScope(1);
+  $('ov-ex').classList.add('open');
+  setTimeout(function(){$('ex-name').focus()},60);
+}
+function closeExSheet(){$('ov-ex').classList.remove('open');$('ex-name').blur();$('ex-sets').blur()}
+$('ex-cancel').onclick=closeExSheet;
+$('ov-ex').onclick=function(e){if(e.target===$('ov-ex'))closeExSheet()};
+$('ex-save').onclick=function(){
+  var nm=$('ex-name').value.trim(), st=$('ex-sets').value.trim();
+  if(!nm){$('ex-err').textContent='Enter an exercise name.';return}
+  if(!st){$('ex-err').textContent='Enter sets & reps (e.g. 3×8–10).';return}
+  var curIsA=(gState.week%2===1);
+  var targetWeeks=(exScope===2 && gState.week<8)?[1,2,3,4,5,6,7].filter(function(w){return(w%2===1)===curIsA}):[gState.week];
+  var newId=editExOrigId||('cx_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
+  targetWeeks.forEach(function(w){
+    var cd=ensureCustomDay(w,gState.day);
+    if(editExIdx>=0){
+      var matchIdx=(w===gState.week)?editExIdx:cd.ex.findIndex(function(x){return x.id===editExOrigId});
+      if(matchIdx>=0){cd.ex[matchIdx].name=nm; cd.ex[matchIdx].sets=st;}
+    } else {
+      cd.ex.push({id:newId,name:nm,sets:st});
+    }
+  });
+  saveGym(); closeExSheet(); renderGym();
+};
+$('ex-sets').onkeydown=function(e){if(e.key==='Enter')$('ex-save').click()};
+
+/* Cardio edit sheet */
+function openCardioSheet(){
+  var dObj=getDayData(gState.week,gState.day);
+  $('c-in').value=dObj.cardio||'';
+  $('ov-cardio').classList.add('open');
+  setTimeout(function(){$('c-in').focus()},60);
+}
+function closeCardioSheet(){$('ov-cardio').classList.remove('open');$('c-in').blur()}
+$('c-cancel').onclick=closeCardioSheet;
+$('ov-cardio').onclick=function(e){if(e.target===$('ov-cardio'))closeCardioSheet()};
+$('c-save').onclick=function(){
+  var cd=ensureCustomDay(gState.week,gState.day);
+  cd.cardio=$('c-in').value.trim();
+  saveGym(); closeCardioSheet(); renderGym();
+};
+$('c-in').onkeydown=function(e){if(e.key==='Enter')$('c-save').click()};
+
+/* Exercise weight log sheet */
 var logEx=null;
 function openLogSheet(ex){
   logEx=ex;
@@ -762,8 +1006,8 @@ document.querySelectorAll('.t-chip').forEach(function(b){
   b.onclick=function(){var s=Number(b.getAttribute('data-sec'));if(s===0)stopTimer();else startTimer(s,b)};
 });
 
-/* ---------- 3. MEALS, SUPPLEMENTS & GROCERIES ---------- */
-var MEALS=[
+/* ---------- 3. MEALS, SUPPLEMENTS & GROCERIES (Editable!) ---------- */
+var DEFAULT_MEALS=[
   {id:'pre',amTime:'5:45 AM',pmTime:'5:15 PM',title:'Pre-Workout Boost',desc:'1 banana + 2 rice cakes & 1 tbsp honey (or 4–5 rice cakes) + 1–2 g salt in 500 ml water',kcal:225,p:2,c:58,f:0},
   {id:'m1',amTime:'8:00 AM',pmTime:'7:00–9:00 AM',title:'Meal 1 · Eggs & Oats',desc:'4 whole eggs + 90 g dry oats (or 3 slices toast) + 1 banana',kcal:730,p:37,c:89,f:25},
   {id:'m2',amTime:'1:30 PM',pmTime:'1:30 PM',title:'Meal 2 · Chicken & Mash',desc:'400 g chicken breast (raw) + 300 g mashed potatoes + 100 g sweet corn + 1 tbsp oil/butter',kcal:930,p:99,c:77,f:24},
@@ -801,9 +1045,25 @@ var GROCERIES=[
   ]}
 ];
 
-function loadMeals(){try{var s=JSON.parse(localStorage.getItem(MKEY));if(s)return{sub:s.sub||'daily',sched:s.sched||'am',done:s.done||{},groc:s.groc||{}}}catch(e){}return{sub:'daily',sched:'am',done:{},groc:{}}}
+function loadMeals(){
+  try{
+    var s=JSON.parse(localStorage.getItem(MKEY));
+    if(s) return{
+      sub:s.sub||'daily', sched:s.sched||'am', done:s.done||{}, groc:s.groc||{},
+      meals:Array.isArray(s.meals)?s.meals:null,
+      targets:s.targets||null
+    };
+  }catch(e){}
+  return{sub:'daily',sched:'am',done:{},groc:{},meals:null,targets:null};
+}
 function saveMeals(){try{localStorage.setItem(MKEY,JSON.stringify(mState))}catch(e){}}
-var mState=loadMeals();
+var mState=loadMeals(), mEditMode=false;
+
+function getMealsList(){return mState.meals?mState.meals:DEFAULT_MEALS}
+function ensureCustomMeals(){if(!mState.meals)mState.meals=clone(DEFAULT_MEALS);return mState.meals}
+function sumMeals(list){
+  return list.reduce(function(a,m){a.kcal+=numVal(m.kcal);a.p+=numVal(m.p);a.c+=numVal(m.c);a.f+=numVal(m.f);return a},{kcal:0,p:0,c:0,f:0});
+}
 
 function renderMeals(){
   var tk=key(today());
@@ -813,37 +1073,82 @@ function renderMeals(){
   $('m-daily-pane').hidden=isGroc;
   $('m-groc-pane').hidden=!isGroc;
 
+  var meals=getMealsList();
+  var sums=sumMeals(meals);
+  var tgt=mState.targets||sums;
+  $('m-sub').textContent=tgt.kcal.toLocaleString()+' kcal daily target · tap macros to edit';
+
   if(!isGroc){
     var isAM=mState.sched==='am';
     $('tm-am').className=isAM?'on':'';
     $('tm-pm').className=isAM?'':'on';
     var doneArr=mState.done[tk]||[];
-    var order=isAM?[0,1,2,3]:[1,2,0,3];
+
+    // Reorder default 'pre' slot for PM days if still using default 4 meals order
+    var displayList=meals.map(function(m,idx){return{m:m,idx:idx}});
+    if(!isAM && !mEditMode && displayList.length>=3 && displayList[0].m.id==='pre'){
+      var preItem=displayList.shift();
+      displayList.splice(2,0,preItem);
+    }
+
     var tkcal=0,tp=0,tc=0,tf=0,mDone=0;
     var ml=$('m-list'); ml.innerHTML='';
-    order.forEach(function(idx){
-      var m=MEALS[idx], ck=doneArr.indexOf(m.id)>=0;
-      if(ck){tkcal+=m.kcal;tp+=m.p;tc+=m.c;tf+=m.f;mDone++}
-      var r=el('div','row'+(ck?' done':''));
+    $('m-edit').textContent=mEditMode?'Done':'Edit';
+    $('m-reset').hidden=mEditMode;
+    $('m-restore').hidden=!(mEditMode && (mState.meals || mState.targets));
+    $('m-add-meal').hidden=!mEditMode;
+
+    if(!displayList.length){
+      var em=el('div','empty'); em.appendChild(el('b',null,'No meals yet')); em.appendChild(document.createTextNode('Tap Add meal below to add your own.'));
+      ml.appendChild(em);
+    }
+
+    displayList.forEach(function(item){
+      var m=item.m, origIdx=item.idx, ck=doneArr.indexOf(m.id)>=0;
+      if(ck){tkcal+=numVal(m.kcal);tp+=numVal(m.p);tc+=numVal(m.c);tf+=numVal(m.f);mDone++}
+      var r=el('div','row'+(!mEditMode && ck?' done':''));
       var rb=el('button','row-btn');
-      var bx=el('span','bx'); bx.innerHTML=CHECK;
+      if(!mEditMode){var bx=el('span','bx'); bx.innerHTML=CHECK; rb.appendChild(bx);}
       var tx=el('span','tx');
-      tx.appendChild(el('span','tx-title',(isAM?m.amTime:m.pmTime)+' · '+m.title));
-      tx.appendChild(el('span','rep',m.desc));
-      tx.appendChild(el('span','load-txt',m.kcal+' kcal · '+m.p+'P / '+m.c+'C / '+m.f+'F'));
-      rb.appendChild(bx); rb.appendChild(tx);
-      rb.onclick=function(){
-        var a=mState.done[tk]||[], ix=a.indexOf(m.id);
-        if(ix>=0)a.splice(ix,1);else a.push(m.id);
-        mState.done[tk]=a; saveMeals(); renderMeals();
-      };
-      r.appendChild(rb); ml.appendChild(r);
+      var tm=isAM?(m.amTime||''):(m.pmTime||'');
+      tx.appendChild(el('span','tx-title',(tm?tm+' · ':'')+m.title));
+      if(m.desc) tx.appendChild(el('span','rep',m.desc));
+      tx.appendChild(el('span','load-txt',numVal(m.kcal)+' kcal · '+numVal(m.p)+'P / '+numVal(m.c)+'C / '+numVal(m.f)+'F'));
+      rb.appendChild(tx);
+
+      if(mEditMode){
+        rb.onclick=function(){openMealSheet(m,origIdx)};
+        r.appendChild(rb);
+        var acts=el('div','row-acts');
+        var eb=el('button','edit-ic'); eb.innerHTML=PENCIL; eb.setAttribute('aria-label','Edit meal');
+        eb.onclick=function(){openMealSheet(m,origIdx)};
+        var db=el('button','del'); db.innerHTML=TRASH; db.setAttribute('aria-label','Delete meal');
+        db.onclick=function(){
+          if(confirm('Delete "'+m.title+'"?')){
+            var arr=ensureCustomMeals(); arr.splice(origIdx,1); saveMeals(); renderMeals();
+          }
+        };
+        acts.appendChild(eb); acts.appendChild(db); r.appendChild(acts);
+      } else {
+        rb.onclick=function(){
+          var a=mState.done[tk]||[], ix=a.indexOf(m.id);
+          if(ix>=0)a.splice(ix,1);else a.push(m.id);
+          mState.done[tk]=a; saveMeals(); renderMeals();
+        };
+        r.appendChild(rb);
+      }
+      ml.appendChild(r);
     });
+
     $('mc-kcal').textContent=tkcal.toLocaleString();
     $('mc-p').textContent=tp+'g';
     $('mc-c').textContent=tc+'g';
     $('mc-f').textContent=tf+'g';
-    $('m-cnt').textContent='Meals · '+mDone+' of '+MEALS.length+' eaten';
+    $('mt-kcal').textContent='/ '+tgt.kcal.toLocaleString()+' kcal';
+    $('mt-p').textContent='/ '+tgt.p+'g P';
+    $('mt-c').textContent='/ '+tgt.c+'g C';
+    $('mt-f').textContent='/ '+tgt.f+'g F';
+    $('m-cnt').textContent=mEditMode?'Tap any meal to edit':('Meals · '+mDone+' of '+meals.length+' eaten');
 
     var sl=$('s-list'), sDone=0; sl.innerHTML='';
     SUPPS.forEach(function(s){
@@ -896,8 +1201,76 @@ $('ms-daily').onclick=function(){mState.sub='daily';saveMeals();renderMeals()};
 $('ms-groc').onclick=function(){mState.sub='groc';saveMeals();renderMeals()};
 $('tm-am').onclick=function(){mState.sched='am';saveMeals();renderMeals()};
 $('tm-pm').onclick=function(){mState.sched='pm';saveMeals();renderMeals()};
+$('m-edit').onclick=function(){mEditMode=!mEditMode;renderMeals()};
 $('m-reset').onclick=function(){delete mState.done[key(today())];saveMeals();renderMeals()};
+$('m-restore').onclick=function(){
+  if(confirm('Restore default meals and targets?')){
+    mState.meals=null; mState.targets=null; saveMeals(); renderMeals();
+  }
+};
+$('m-add-meal').onclick=function(){openMealSheet(null,-1)};
 $('gr-reset').onclick=function(){mState.groc={};saveMeals();renderMeals()};
+
+/* Meal edit / add sheet */
+var editMealIdx=-1;
+function openMealSheet(m,idx){
+  editMealIdx=idx;
+  $('msh').textContent=m?'Edit meal':'Add meal';
+  $('me-title').value=m?m.title:'';
+  $('me-desc').value=m?(m.desc||''):'';
+  $('me-am').value=m?(m.amTime||''):'';
+  $('me-pm').value=m?(m.pmTime||''):'';
+  $('me-kcal').value=m?String(numVal(m.kcal)):'';
+  $('me-p').value=m?String(numVal(m.p)):'';
+  $('me-c').value=m?String(numVal(m.c)):'';
+  $('me-f').value=m?String(numVal(m.f)):'';
+  $('me-err').textContent='';
+  $('ov-meal').classList.add('open');
+  setTimeout(function(){$('me-title').focus()},60);
+}
+function closeMealSheet(){$('ov-meal').classList.remove('open');$('me-title').blur()}
+$('me-cancel').onclick=closeMealSheet;
+$('ov-meal').onclick=function(e){if(e.target===$('ov-meal'))closeMealSheet()};
+$('me-save').onclick=function(){
+  var title=$('me-title').value.trim();
+  if(!title){$('me-err').textContent='Enter a meal name.';return}
+  var p=numVal($('me-p').value), c=numVal($('me-c').value), f=numVal($('me-f').value);
+  var rawKcal=$('me-kcal').value.trim();
+  var kcal=rawKcal?numVal(rawKcal):Math.round(p*4+c*4+f*9);
+  var obj={
+    id:(editMealIdx>=0 && getMealsList()[editMealIdx])?getMealsList()[editMealIdx].id:('cm_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),
+    title:title,
+    desc:$('me-desc').value.trim(),
+    amTime:$('me-am').value.trim(),
+    pmTime:$('me-pm').value.trim(),
+    kcal:kcal, p:p, c:c, f:f
+  };
+  var arr=ensureCustomMeals();
+  if(editMealIdx>=0) arr[editMealIdx]=obj; else arr.push(obj);
+  saveMeals(); closeMealSheet(); renderMeals();
+};
+
+/* Daily targets sheet */
+$('m-macros').onclick=function(){
+  var cur=mState.targets||sumMeals(getMealsList());
+  $('tg-kcal').value=String(cur.kcal);
+  $('tg-p').value=String(cur.p);
+  $('tg-c').value=String(cur.c);
+  $('tg-f').value=String(cur.f);
+  $('ov-tgt').classList.add('open');
+  setTimeout(function(){$('tg-kcal').focus()},60);
+};
+function closeTgtSheet(){$('ov-tgt').classList.remove('open');$('tg-kcal').blur()}
+$('tg-cancel').onclick=closeTgtSheet;
+$('ov-tgt').onclick=function(e){if(e.target===$('ov-tgt'))closeTgtSheet()};
+$('tg-auto').onclick=function(){mState.targets=null;saveMeals();closeTgtSheet();renderMeals()};
+$('tg-save').onclick=function(){
+  var p=numVal($('tg-p').value), c=numVal($('tg-c').value), f=numVal($('tg-f').value);
+  var rk=$('tg-kcal').value.trim();
+  var kcal=rk?numVal(rk):Math.round(p*4+c*4+f*9);
+  mState.targets={kcal:kcal,p:p,c:c,f:f};
+  saveMeals(); closeTgtSheet(); renderMeals();
+};
 
 /* Midnight refresh */
 var lastDay=key(today());
@@ -917,6 +1290,7 @@ try{
   else{var savedTab=localStorage.getItem('dailytasks.tab');if(savedTab&&$('v-'+savedTab))setTab(savedTab)}
   if(qp.get('w')){var wn=Number(qp.get('w'));if(wn>=1&&wn<=8)gState.week=wn}
   if(qp.get('d')!=null){var dn=Number(qp.get('d'));if(dn>=0&&dn<=6)gState.day=dn}
+  if(qp.get('edit')==='1'){gEditMode=true;mEditMode=true}
 }catch(e){}
 renderTasks(); renderGym(); renderMeals();
 if('serviceWorker' in navigator) window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
