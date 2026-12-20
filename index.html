@@ -255,7 +255,12 @@ h1{font-size:30px;font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.
   <!-- TAB 3: DAILY MEALS, SUPPLEMENTS & GROCERIES -->
   <section class="view" id="v-meals" aria-label="Meals and Groceries">
     <div class="top">
-      <div><h1 id="m-h1">Nutrition</h1><div class="sub" id="m-sub">2,450 kcal fixed daily target</div></div>
+      <div><h1 id="m-h1">Today</h1><div class="sub" id="m-sub">2,450 kcal daily target</div></div>
+      <div class="nav" id="m-nav">
+        <button class="today" id="m-today" hidden>Today</button>
+        <button class="ib" id="m-prev" aria-label="Previous week"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="ib" id="m-next" aria-label="Next week"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
     <div class="seg" role="tablist">
       <button id="ms-daily" class="on">Meals &amp; Stack</button>
@@ -263,6 +268,7 @@ h1{font-size:30px;font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.
     </div>
 
     <div id="m-daily-pane">
+      <div class="week" id="m-week"></div>
       <div class="seg sub-seg" role="tablist" aria-label="Gym schedule timing">
         <button id="tm-am" class="on">6:00 AM Gym Day</button>
         <button id="tm-pm">6:00 PM+ Gym Day</button>
@@ -277,7 +283,7 @@ h1{font-size:30px;font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.
         <span id="m-cnt">Daily meals</span>
         <div class="bar-acts">
           <button class="link mute" id="m-restore" hidden>Defaults</button>
-          <button class="link mute" id="m-reset">Reset today</button>
+          <button class="link mute" id="m-reset">Reset day</button>
           <button class="link" id="m-edit">Edit</button>
         </div>
       </div>
@@ -1049,15 +1055,15 @@ function loadMeals(){
   try{
     var s=JSON.parse(localStorage.getItem(MKEY));
     if(s) return{
-      sub:s.sub||'daily', sched:s.sched||'am', done:s.done||{}, groc:s.groc||{},
+      sub:s.sub||'daily', sched:s.sched||'am', schedByDay:s.schedByDay||{}, done:s.done||{}, groc:s.groc||{},
       meals:Array.isArray(s.meals)?s.meals:null,
       targets:s.targets||null
     };
   }catch(e){}
-  return{sub:'daily',sched:'am',done:{},groc:{},meals:null,targets:null};
+  return{sub:'daily',sched:'am',schedByDay:{},done:{},groc:{},meals:null,targets:null};
 }
 function saveMeals(){try{localStorage.setItem(MKEY,JSON.stringify(mState))}catch(e){}}
-var mState=loadMeals(), mEditMode=false;
+var mState=loadMeals(), mEditMode=false, mSel=today();
 
 function getMealsList(){return mState.meals?mState.meals:DEFAULT_MEALS}
 function ensureCustomMeals(){if(!mState.meals)mState.meals=clone(DEFAULT_MEALS);return mState.meals}
@@ -1066,20 +1072,45 @@ function sumMeals(list){
 }
 
 function renderMeals(){
-  var tk=key(today());
+  var now=today(), tk=key(mSel), isToday=tk===key(now);
   var isGroc=mState.sub==='groc';
   $('ms-daily').className=isGroc?'':'on';
   $('ms-groc').className=isGroc?'on':'';
   $('m-daily-pane').hidden=isGroc;
   $('m-groc-pane').hidden=!isGroc;
+  $('m-nav').hidden=isGroc;
 
   var meals=getMealsList();
   var sums=sumMeals(meals);
   var tgt=mState.targets||sums;
-  $('m-sub').textContent=tgt.kcal.toLocaleString()+' kcal daily target · tap macros to edit';
+
+  if(isGroc){
+    $('m-h1').textContent='Groceries';
+    $('m-sub').textContent='Restock schedule & quantities';
+  } else {
+    $('m-h1').textContent=isToday?'Meals':mSel.toLocaleDateString(undefined,{weekday:'long'});
+    var dateStr=mSel.toLocaleDateString(undefined,{weekday:isToday?'long':undefined,month:'short',day:'numeric',year:mSel.getFullYear()!==now.getFullYear()?'numeric':undefined});
+    $('m-sub').textContent=dateStr+' · '+tgt.kcal.toLocaleString()+' kcal target';
+    $('m-today').hidden=isToday;
+  }
 
   if(!isGroc){
-    var isAM=mState.sched==='am';
+    // 7-day calendar strip with completion dots
+    var mw=$('m-week'); mw.innerHTML=''; var mon=addDays(mSel,-dow(mSel));
+    for(var i=0;i<7;i++){(function(d,i){
+      var dk=key(d), dDone=mState.done[dk]||[];
+      var allMealsDone=meals.length>0 && meals.every(function(m){return dDone.indexOf(m.id)>=0});
+      var b=el('button','day'+(dk===tk?' sel':'')+(dk===key(now)?' now':''));
+      b.appendChild(document.createTextNode(DN[i]));
+      b.appendChild(el('b',null,String(d.getDate())));
+      if(allMealsDone) b.appendChild(el('i'));
+      b.setAttribute('aria-label',d.toDateString());
+      b.onclick=function(){mSel=d;renderMeals()};
+      mw.appendChild(b);
+    })(addDays(mon,i),i)}
+
+    var daySched=mState.schedByDay[tk]||mState.sched;
+    var isAM=daySched==='am';
     $('tm-am').className=isAM?'on':'';
     $('tm-pm').className=isAM?'':'on';
     var doneArr=mState.done[tk]||[];
@@ -1095,6 +1126,7 @@ function renderMeals(){
     var ml=$('m-list'); ml.innerHTML='';
     $('m-edit').textContent=mEditMode?'Done':'Edit';
     $('m-reset').hidden=mEditMode;
+    $('m-reset').textContent=isToday?'Reset today':'Reset day';
     $('m-restore').hidden=!(mEditMode && (mState.meals || mState.targets));
     $('m-add-meal').hidden=!mEditMode;
 
@@ -1199,10 +1231,13 @@ function renderMeals(){
 
 $('ms-daily').onclick=function(){mState.sub='daily';saveMeals();renderMeals()};
 $('ms-groc').onclick=function(){mState.sub='groc';saveMeals();renderMeals()};
-$('tm-am').onclick=function(){mState.sched='am';saveMeals();renderMeals()};
-$('tm-pm').onclick=function(){mState.sched='pm';saveMeals();renderMeals()};
+$('tm-am').onclick=function(){mState.sched='am';mState.schedByDay[key(mSel)]='am';saveMeals();renderMeals()};
+$('tm-pm').onclick=function(){mState.sched='pm';mState.schedByDay[key(mSel)]='pm';saveMeals();renderMeals()};
+$('m-prev').onclick=function(){mSel=addDays(mSel,-7);renderMeals()};
+$('m-next').onclick=function(){mSel=addDays(mSel,7);renderMeals()};
+$('m-today').onclick=function(){mSel=today();renderMeals()};
 $('m-edit').onclick=function(){mEditMode=!mEditMode;renderMeals()};
-$('m-reset').onclick=function(){delete mState.done[key(today())];saveMeals();renderMeals()};
+$('m-reset').onclick=function(){delete mState.done[key(mSel)];saveMeals();renderMeals()};
 $('m-restore').onclick=function(){
   if(confirm('Restore default meals and targets?')){
     mState.meals=null; mState.targets=null; saveMeals(); renderMeals();
@@ -1277,6 +1312,7 @@ var lastDay=key(today());
 document.addEventListener('visibilitychange',function(){
   if(!document.hidden&&key(today())!==lastDay){
     if(key(sel)===lastDay) sel=today();
+    if(key(mSel)===lastDay) mSel=today();
     lastDay=key(today());
     renderTasks(); renderMeals();
   }
